@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Quiz Game — Викторина</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <!-- Welcome Screen -->
+    <section id="screen-welcome" class="screen screen--active">
+      <div class="screen__content">
+        <div class="logo">
+          <span class="logo__icon">🎯</span>
+          <h1 class="logo__title">Quiz Game</h1>
+        </div>
+        <p class="tagline">Проверь, насколько ты крут!</p>
+        <div class="welcome-card">
+          <div class="welcome-stat">
+            <span class="welcome-stat__value" id="total-questions">10</span>
+            <span class="welcome-stat__label">вопросов</span>
+          </div>
+          <div class="welcome-stat">
+            <span class="welcome-stat__value">4</span>
+            <span class="welcome-stat__label">варианта</span>
+          </div>
+          <div class="welcome-stat">
+            <span class="welcome-stat__value">10</span>
+            <span class="welcome-stat__label">секунд</span>
+          </div>
+        </div>
+
+        <div class="difficulty">
+          <p class="difficulty__label">Выбери уровень сложности</p>
+          <div class="difficulty__options" id="difficulty-options">
+            <button type="button" class="difficulty-btn difficulty-btn--easy" data-difficulty="easy">
+              <span class="difficulty-btn__icon">🌱</span>
+              <span class="difficulty-btn__name">Лёгкий</span>
+              <span class="difficulty-btn__desc">Базовые вопросы</span>
+            </button>
+            <button type="button" class="difficulty-btn difficulty-btn--medium" data-difficulty="medium">
+              <span class="difficulty-btn__icon">⚡</span>
+              <span class="difficulty-btn__name">Средний</span>
+              <span class="difficulty-btn__desc">Нужно подумать</span>
+            </button>
+            <button type="button" class="difficulty-btn difficulty-btn--hard" data-difficulty="hard">
+              <span class="difficulty-btn__icon">🔥</span>
+              <span class="difficulty-btn__name">Сложный</span>
+              <span class="difficulty-btn__desc">Для экспертов</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg" id="btn-start" disabled>
+          Начать игру
+          <svg class="btn__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="screen">
+      <header class="quiz-header">
+        <div class="quiz-header__top">
+          <div class="quiz-header__left">
+            <span class="quiz-badge" id="question-number">1 / 10</span>
+            <span class="difficulty-badge" id="difficulty-badge">Лёгкий</span>
+          </div>
+          <div class="timer" id="timer">
+            <svg class="timer__ring" viewBox="0 0 36 36">
+              <circle class="timer__bg" cx="18" cy="18" r="15.5"/>
+              <circle class="timer__fill" id="timer-fill" cx="18" cy="18" r="15.5"/>
+            </svg>
+            <span class="timer__value" id="timer-value">10</span>
+          </div>
+          <div class="score-pill">
+            <span class="score-pill__icon">🏆</span>
+            <span class="score-pill__value" id="score">0</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="screen__content quiz-body">
+        <div class="question-card" id="question-card">
+          <span class="question-card__category" id="question-category">Наука</span>
+          <h2 class="question-card__text" id="question-text">Загрузка...</h2>
+        </div>
+
+        <div class="answers" id="answers"></div>
+      </div>
+    </section>
+
+    <!-- Feedback Overlay -->
+    <div class="feedback" id="feedback" aria-hidden="true">
+      <div class="feedback__card" id="feedback-card">
+        <div class="feedback__icon" id="feedback-icon"></div>
+        <h3 class="feedback__title" id="feedback-title"></h3>
+        <p class="feedback__text" id="feedback-text"></p>
+        <button class="btn btn--primary" id="btn-next">Дальше</button>
+      </div>
+    </div>
+
+    <!-- Results Screen -->
+    <section id="screen-results" class="screen">
+      <div class="screen__content">
+        <div class="results-ring" id="results-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="results-ring__bg" cx="60" cy="60" r="52"/>
+            <circle class="results-ring__fill" id="results-ring-fill" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="results-ring__inner">
+            <span class="results-ring__percent" id="results-percent">0%</span>
+          </div>
+        </div>
+
+        <h2 class="results-title" id="results-title">Отлично!</h2>
+        <p class="results-subtitle" id="results-subtitle">Ты набрал 7 из 10</p>
+        <p class="results-difficulty" id="results-difficulty">Уровень: Лёгкий</p>
+
+        <div class="results-stats">
+          <div class="results-stat results-stat--correct">
+            <span class="results-stat__value" id="results-correct">0</span>
+            <span class="results-stat__label">Верно</span>
+          </div>
+          <div class="results-stat results-stat--wrong">
+            <span class="results-stat__value" id="results-wrong">0</span>
+            <span class="results-stat__label">Ошибки</span>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--lg" id="btn-restart">
+          Играть снова
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
